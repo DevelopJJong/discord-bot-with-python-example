@@ -27,17 +27,21 @@ class DeleteConfirm(discord.ui.View):
         super().__init__(timeout=60)
 
     @discord.ui.button(label="삭제", style=discord.ButtonStyle.danger)
-    async def confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def confirm(self, interaction: discord.Interaction,
+                      button: discord.ui.Button):
         db = interaction.client.db
-        cursor = await db.execute("DELETE FROM attendance WHERE user_id = ?", (interaction.user.id,))
+        cursor = await db.execute("DELETE FROM attendance WHERE user_id = ?",
+                                  (interaction.user.id,))
         await db.commit()
         text = "출석 기록을 모두 지웠어요." if cursor.rowcount else "지울 기록이 없어요."
         await interaction.response.edit_message(content=text, view=None)
         self.stop()
 
     @discord.ui.button(label="취소", style=discord.ButtonStyle.secondary)
-    async def cancel(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await interaction.response.edit_message(content="취소했어요. 아무것도 지우지 않았어요.", view=None)
+    async def cancel(self, interaction: discord.Interaction,
+                     button: discord.ui.Button):
+        await interaction.response.edit_message(
+            content="취소했어요. 아무것도 지우지 않았어요.", view=None)
         self.stop()
 
 
@@ -64,7 +68,8 @@ class Ops(commands.Cog):
         removed = remove_old_backups()
         log.info("백업 완료: %s (오래된 백업 %d개 정리)", path.name, len(removed))
 
-    @app_commands.command(name="백업", description="지금 바로 데이터베이스를 백업해요 (관리자 전용)")
+    @app_commands.command(name="백업",
+                          description="지금 바로 데이터베이스를 백업해요 (관리자 전용)")
     @app_commands.default_permissions(administrator=True)
     @app_commands.checks.has_permissions(administrator=True)
     async def backup_now(self, interaction: discord.Interaction):
@@ -81,7 +86,9 @@ class Ops(commands.Cog):
         embed.add_field(name="켜져 있던 시간", value=f"{hours}시간 {rest // 60}분")
         embed.add_field(name="응답 속도", value=f"{self.bot.latency * 1000:.0f}ms")
         embed.add_field(name="서버 수", value=f"{len(self.bot.guilds)}곳")
-        embed.add_field(name="켜진 시각", value=discord.utils.format_dt(self.bot.started_at, "F"), inline=False)
+        embed.add_field(name="켜진 시각",
+                        value=discord.utils.format_dt(self.bot.started_at, "F"),
+                        inline=False)
         await interaction.response.send_message(embed=embed)
         log.info("/상태 사용: user_id=%s", interaction.user.id)
 
@@ -91,7 +98,6 @@ class Ops(commands.Cog):
             "정말 내 출석 기록(포인트 포함)을 지울까요? 지우면 되돌릴 수 없어요.",
             view=DeleteConfirm(), ephemeral=True)
 
-
     @app_commands.command(name="내정보", description="봇에 저장된 내 정보를 보여 줘요")
     async def my_data(self, interaction: discord.Interaction):
         async with self.bot.db.execute(
@@ -99,7 +105,8 @@ class Ops(commands.Cog):
                 (interaction.user.id,)) as cursor:
             row = await cursor.fetchone()
         if row is None:
-            await interaction.response.send_message("봇에 저장된 내 기록이 없어요.", ephemeral=True)
+            await interaction.response.send_message(
+                "봇에 저장된 내 기록이 없어요.", ephemeral=True)
             return
         embed = discord.Embed(title="봇에 저장된 내 정보", color=0x5B6CF0)
         embed.add_field(name="이름", value=row[0])
@@ -114,16 +121,24 @@ class Ops(commands.Cog):
             title="마이봇을 소개해요",
             description="우리 서버의 급식, 날씨, 숙제, 출석을 알려 주는 봇이에요.",
             color=0x22C3A6)
-        embed.add_field(name="대표 명령어", value="/급식 · /날씨 · /출석 (전체 목록은 /도움말)", inline=False)
+        embed.add_field(name="대표 명령어",
+                        value="/급식 · /날씨 · /출석 (전체 목록은 /도움말)",
+                        inline=False)
         embed.add_field(name="저장하는 정보",
-                        value="/출석 을 쓰면 디스코드 사용자 ID, 표시 이름, 포인트, 마지막 출석일을 저장해요. "
-                              "오류를 찾기 위해 누가 언제 어떤 명령어를 썼는지 서버 로그에 남아요.",
+                        value="/출석 을 쓰면 디스코드 사용자 ID, 표시 이름, "
+                              "포인트, 마지막 출석일을 저장해요. "
+                              "오류를 찾기 위해 누가 언제 어떤 명령어를 썼는지 "
+                              "서버 로그에 남아요.",
                         inline=False)
         embed.add_field(name="보관 기간과 지우기",
-                        value="/내정보 로 저장된 내용을 볼 수 있고 /내정보삭제 로 바로 지울 수 있어요. "
-                              "매일 만드는 백업에는 최대 7일 동안 남았다가 오래된 백업과 함께 사라져요.",
+                        value="/내정보 로 저장된 내용을 볼 수 있고 "
+                              "/내정보삭제 로 바로 지울 수 있어요. "
+                              "매일 만드는 백업에는 최대 7일 동안 남았다가 "
+                              "오래된 백업과 함께 사라져요.",
                         inline=False)
-        embed.add_field(name="만든 사람 · 문의", value="마이봇 관리자 (디스코드에서 관리자에게 DM)", inline=False)
+        embed.add_field(name="만든 사람 · 문의",
+                        value="마이봇 관리자 (디스코드에서 관리자에게 DM)",
+                        inline=False)
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
 

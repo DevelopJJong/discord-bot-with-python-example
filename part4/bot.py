@@ -33,11 +33,11 @@ class MyBot(commands.Bot):
         for name in EXTENSIONS:
             await self.load_extension(name)
         guild = discord.Object(id=GUILD_ID)
-        if os.getenv("SYNC_GLOBAL") == "1":        # 운영 서버의 .env 에만 있는 값 (4부 9장)
+        if os.getenv("SYNC_GLOBAL") == "1":        # 운영 서버의 .env 에만 있는 값
             self.tree.clear_commands(guild=guild)   # 예전에 올린 길드 명령어 지우기
             await self.tree.sync(guild=guild)
             await self.tree.sync()                  # 모든 서버에 전역 명령어로 등록
-        else:                                       # 내 컴퓨터(개발용)는 테스트 길드에만
+        else:                                       # 내 컴퓨터(개발용)는 지금처럼
             self.tree.copy_global_to(guild=guild)
             await self.tree.sync(guild=guild)
         log.info("확장 %d개를 불러왔어요", len(EXTENSIONS))
@@ -67,7 +67,8 @@ bot = MyBot(command_prefix="!", intents=discord.Intents.default())
 
 
 @bot.tree.error
-async def on_app_command_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
+async def on_app_command_error(interaction: discord.Interaction,
+                               error: app_commands.AppCommandError):
     if interaction.command and interaction.command.on_error:
         return      # 명령어에 따로 붙인 @....error 가 이미 처리했다
 
@@ -77,7 +78,7 @@ async def on_app_command_error(interaction: discord.Interaction, error: app_comm
         message = f"조금 뒤에 다시 써 주세요. ({error.retry_after:.0f}초 남음)"
     else:
         name = interaction.command.name if interaction.command else "?"
-        log.error("/%s 실행 중 오류", name, exc_info=error)
+        log.error("/%s 실행 중 오류", name, exc_info=getattr(error, "original", error))
         message = "앗, 문제가 생겼어요. 관리자에게 알려 주세요."
 
     if interaction.response.is_done():
@@ -86,5 +87,4 @@ async def on_app_command_error(interaction: discord.Interaction, error: app_comm
         await interaction.response.send_message(message, ephemeral=True)
 
 
-if __name__ == "__main__":
-    bot.run(TOKEN, root_logger=True)
+bot.run(TOKEN, root_logger=True)

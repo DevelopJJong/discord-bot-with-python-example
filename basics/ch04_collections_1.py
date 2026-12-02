@@ -1,4 +1,4 @@
-# 기초 다지기 3장 예제
+# PART 0 4장 예제
 menu = ["짜장", "짬뽕"]
 menu.append("볶음밥")          # 맨 뒤에 추가
 print(menu, len(menu))

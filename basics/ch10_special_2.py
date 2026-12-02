@@ -1,4 +1,4 @@
-# 기초 다지기 9장 예제
+# PART 0 10장 예제
 from pathlib import Path
 
 with open("memo.txt", "w", encoding="utf-8") as f:    # 파일을 열고

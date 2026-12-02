@@ -10,6 +10,7 @@ ExecStart=/home/user/mybot/.venv/bin/python bot.py
 Restart=on-failure
 RestartSec=5
 Environment=PYTHONUNBUFFERED=1
+KillSignal=SIGINT
 
 [Install]
 WantedBy=multi-user.target

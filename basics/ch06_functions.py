@@ -1,4 +1,4 @@
-# 기초 다지기 5장 예제
+# PART 0 6장 예제
 def outfit(t_max: float) -> str:
     """최고 기온에 맞는 옷을 돌려준다."""
     if t_max >= 28:

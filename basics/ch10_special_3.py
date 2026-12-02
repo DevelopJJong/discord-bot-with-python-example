@@ -1,4 +1,4 @@
-# 기초 다지기 9장 예제
+# PART 0 10장 예제
 import asyncio
 
 

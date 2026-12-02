@@ -1,4 +1,4 @@
-# 기초 다지기 7장 예제
+# PART 0 8장 예제
 def to_number(text: str):
     try:
         return int(text)

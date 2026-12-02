@@ -1,4 +1,4 @@
-# 기초 다지기 4장 예제
+# PART 0 5장 예제
 scores = [80, 45, 92, 67]
 passed = [s for s in scores if s >= 60]        # 리스트 컴프리헨션
 print(passed, sum(scores), max(scores))

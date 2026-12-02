@@ -1,4 +1,4 @@
-# 기초 다지기 1장 예제
+# PART 0 2장 예제
 bot_name = "마이봇"      # 문자열 (str)
 points = 12              # 정수 (int)
 temperature = 17.5       # 실수 (float)

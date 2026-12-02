@@ -9,9 +9,11 @@ class Info(commands.Cog):
 
     @app_commands.command(name="도움말", description="봇의 명령어 목록을 보여 줘요")
     async def help_command(self, interaction: discord.Interaction):
-        embed = discord.Embed(title="명령어 목록", color=0x5B6CF0)
+        lines = []
         for cmd in self.bot.tree.get_commands():
-            embed.add_field(name=f"/{cmd.name}", value=cmd.description or "설명 없음", inline=False)
+            lines.append(f"/{cmd.name} — {cmd.description or '설명 없음'}")
+        embed = discord.Embed(title="명령어 목록", description="\n".join(lines)[:4096],
+                              color=0x5B6CF0)
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
     @app_commands.command(name="새로고침", description="Cog를 다시 불러와요 (봇 주인 전용)")
@@ -22,7 +24,8 @@ class Info(commands.Cog):
             await interaction.response.send_message("봇 주인만 쓸 수 있어요.", ephemeral=True)
             return
         await self.bot.reload_extension(f"cogs.{name}")
-        await interaction.response.send_message(f"cogs.{name}을 다시 불러왔어요.", ephemeral=True)
+        await interaction.response.send_message(
+            f"cogs.{name}을 다시 불러왔어요.", ephemeral=True)
 
 
 async def setup(bot: commands.Bot):

@@ -1,4 +1,4 @@
-# 기초 다지기 8장 예제
+# PART 0 9장 예제
 class Pet:
     def __init__(self, name: str):     # 객체를 만들 때 한 번 실행
         self.name = name               # self.이름 = 이 객체의 속성
@@ -15,9 +15,9 @@ print(a.level_up(), a.level_up())
 print(b.name, b.level)
 
 
-class RobotPet(Pet):                   # Pet 의 기능을 모두 물려받는다
+class RobotPet(Pet):                   # Pet의 기능을 모두 물려받는다
     def __init__(self, name: str, battery: int):
-        super().__init__(name)         # 부모(Pet)의 __init__ 도 실행
+        super().__init__(name)         # 부모(Pet)의 __init__도 실행
         self.battery = battery
 
     def level_up(self):                # 부모의 메서드를 새로 정의(덮어쓰기)

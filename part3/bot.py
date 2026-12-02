@@ -100,16 +100,19 @@ async def weather(interaction: discord.Interaction, city: str):
         "timezone": "Asia/Seoul", "forecast_days": 1,
     })
     if data is None:
-        await interaction.followup.send("지금은 날씨 정보를 가져올 수 없어요. 잠시 뒤에 다시 해 주세요.")
+        await interaction.followup.send(
+            "지금은 날씨 정보를 가져올 수 없어요. 잠시 뒤에 다시 해 주세요.")
         return
 
     now, today = data["current"], data["daily"]
     sky = WEATHER_TEXT.get(now["weather_code"], "알 수 없음")
     embed = discord.Embed(title=f"{city}의 지금 날씨",
-                          description=f"**{sky}**, {now['temperature_2m']}°C", color=0x2E8BD8)
-    embed.add_field(name="최고 / 최저",
-                    value=f"{today['temperature_2m_max'][0]}°C / {today['temperature_2m_min'][0]}°C")
-    embed.add_field(name="비 올 확률", value=f"{today['precipitation_probability_max'][0]}%")
+                          description=f"**{sky}**, {now['temperature_2m']}°C",
+                          color=0x2E8BD8)
+    high, low = today["temperature_2m_max"][0], today["temperature_2m_min"][0]
+    embed.add_field(name="최고 / 최저", value=f"{high}°C / {low}°C")
+    embed.add_field(name="비 올 확률",
+                    value=f"{today['precipitation_probability_max'][0]}%")
     embed.add_field(name="바람", value=f"{now['wind_speed_10m']} km/h")
     embed.set_footer(text="날씨 정보: Open-Meteo.com (CC BY 4.0)")
     await interaction.followup.send(embed=embed)
@@ -152,7 +155,8 @@ async def clothes(interaction: discord.Interaction, city: str):
     t_max = data["daily"]["temperature_2m_max"][0]
     rain = data["daily"]["precipitation_probability_max"][0]
     embed = discord.Embed(title=f"{city} 오늘의 옷차림",
-                          description=f"최고 {t_max}°C → **{outfit(t_max)}**", color=0x2E8BD8)
+                          description=f"최고 {t_max}°C → **{outfit(t_max)}**",
+                          color=0x2E8BD8)
     if rain is not None and rain >= 50:
         embed.add_field(name="우산", value=f"비 올 확률 {rain}% — 우산을 챙기세요")
     embed.set_footer(text="날씨 정보: Open-Meteo.com (CC BY 4.0)")
@@ -161,7 +165,8 @@ async def clothes(interaction: discord.Interaction, city: str):
 
 # ---------- 3장 ----------
 KST = datetime.timezone(datetime.timedelta(hours=9))
-SCHOOL = {"ATPT_OFCDC_SC_CODE": "E10", "SD_SCHUL_CODE": "1234567"}  # 예시 값. 꼭 우리 학교 코드로 바꾸기
+# 예시 값. 꼭 우리 학교 코드로 바꾸기
+SCHOOL = {"ATPT_OFCDC_SC_CODE": "E10", "SD_SCHUL_CODE": "1234567"}
 
 
 def clean_menu(text: str) -> str:
@@ -185,7 +190,8 @@ async def get_meal(day: datetime.date):
 def make_meal_embed(day: datetime.date, rows: list) -> discord.Embed:
     embed = discord.Embed(title=f"{day.month}월 {day.day}일 급식", color=0xE0A100)
     for row in rows:
-        embed.add_field(name=row["MMEAL_SC_NM"], value=clean_menu(row["DDISH_NM"]), inline=False)
+        embed.add_field(name=row["MMEAL_SC_NM"], value=clean_menu(row["DDISH_NM"]),
+                        inline=False)
     embed.set_footer(text="급식 정보: 나이스 교육정보 개방 포털")
     return embed
 
@@ -199,7 +205,8 @@ async def meal(interaction: discord.Interaction):
         await interaction.followup.send("지금은 급식 정보를 가져올 수 없어요.")
         return
     if not rows:
-        await interaction.followup.send("오늘은 급식이 없어요. (주말·방학이거나 아직 올라오지 않았어요)")
+        await interaction.followup.send(
+            "오늘은 급식이 없어요. (주말·방학이거나 아직 올라오지 않았어요)")
         return
     await interaction.followup.send(embed=make_meal_embed(today, rows))
 
@@ -219,7 +226,8 @@ async def meal_tomorrow(interaction: discord.Interaction):
         await interaction.followup.send("내일은 급식 정보가 없어요.")
         return
     weekday = "월화수목금토일"[day.weekday()]
-    embed = discord.Embed(title=f"{day.month}월 {day.day}일 ({weekday}) 급식", color=0xE0A100)
+    embed = discord.Embed(title=f"{day.month}월 {day.day}일 ({weekday}) 급식",
+                          color=0xE0A100)
     for row in rows:
         embed.add_field(name=f"{row['MMEAL_SC_NM']} · {row['CAL_INFO']}",
                         value=clean_menu(row["DDISH_NM"]), inline=False)
@@ -227,9 +235,10 @@ async def meal_tomorrow(interaction: discord.Interaction):
     await interaction.followup.send(embed=embed)
 
 
-ALLERGY = {"1": "난류", "2": "우유", "3": "메밀", "4": "땅콩", "5": "대두", "6": "밀", "7": "고등어",
-           "8": "게", "9": "새우", "10": "돼지고기", "11": "복숭아", "12": "토마토", "13": "아황산류",
-           "14": "호두", "15": "닭고기", "16": "쇠고기", "17": "오징어", "18": "조개류", "19": "잣"}
+ALLERGY = {"1": "난류", "2": "우유", "3": "메밀", "4": "땅콩", "5": "대두",
+           "6": "밀", "7": "고등어", "8": "게", "9": "새우", "10": "돼지고기",
+           "11": "복숭아", "12": "토마토", "13": "아황산류", "14": "호두",
+           "15": "닭고기", "16": "쇠고기", "17": "오징어", "18": "조개류", "19": "잣"}
 
 
 def allergy_names(text: str) -> str:
@@ -245,34 +254,40 @@ MET = "https://collectionapi.metmuseum.org/public/collection"
 
 def make_art_embed(art: dict) -> discord.Embed:
     """작품 정보(딕셔너리)로 임베드를 만든다. 비어 있는 값은 '알 수 없음'으로."""
-    embed = discord.Embed(title=(art["title"] or "제목 없음")[:256], url=art["objectURL"], color=0xD9487A)
+    embed = discord.Embed(title=(art["title"] or "제목 없음")[:256],
+                          url=art["objectURL"], color=0xD9487A)
     embed.add_field(name="작가", value=art["artistDisplayName"] or "알 수 없음")
     embed.add_field(name="연도", value=art["objectDate"] or "알 수 없음")
     embed.add_field(name="재료", value=(art["medium"] or "알 수 없음")[:1024], inline=False)
     if art["primaryImageSmall"]:
         embed.set_image(url=art["primaryImageSmall"])
-    embed.set_footer(text=f"No.{art['objectID']} · 출처: The Metropolitan Museum of Art (CC0)")
+    embed.set_footer(
+        text=f"No.{art['objectID']} · 출처: The Metropolitan Museum of Art (CC0)")
     return embed
 
 
 @bot.tree.command(name="작품", description="작품 번호로 미술관 작품을 보여 줘요")
 @app_commands.describe(number="작품 번호 (예: 436535)")
 @app_commands.rename(number="번호")
-async def artwork(interaction: discord.Interaction, number: app_commands.Range[int, 1, 99_999_999]):
+async def artwork(interaction: discord.Interaction,
+                  number: app_commands.Range[int, 1, 99_999_999]):
     await interaction.response.defer()
     art = await fetch_json(f"{MET}/v1/objects/{number}")
     if art is None:
-        await interaction.followup.send("그 번호의 작품이 없거나, 지금은 정보를 가져올 수 없어요.")
+        await interaction.followup.send(
+            "그 번호의 작품이 없거나, 지금은 정보를 가져올 수 없어요.")
         return
     await interaction.followup.send(embed=make_art_embed(art))
 
 
-@bot.tree.command(name="작품검색", description="영어 낱말로 미술관 작품을 찾아 하나를 보여 줘요")
+@bot.tree.command(name="작품검색",
+                  description="영어 낱말로 미술관 작품을 찾아 하나를 보여 줘요")
 @app_commands.describe(word="영어 낱말 (예: cat, sunflowers)")
 @app_commands.rename(word="낱말")
 async def art_search(interaction: discord.Interaction, word: str):
     await interaction.response.defer()
-    found = await fetch_json(f"{MET}/v1.1/search", {"q": word, "hasImages": "true", "limit": 20})
+    found = await fetch_json(f"{MET}/v1.1/search",
+                             {"q": word, "hasImages": "true", "limit": 20})
     if found is None:
         await interaction.followup.send("지금은 검색할 수 없어요.")
         return
@@ -311,7 +326,8 @@ async def art_compare(interaction: discord.Interaction,
                       first: app_commands.Range[int, 1, 99_999_999],
                       second: app_commands.Range[int, 1, 99_999_999]):
     if first == second:
-        await interaction.response.send_message("서로 다른 번호 두 개를 넣어 주세요.", ephemeral=True)
+        await interaction.response.send_message(
+            "서로 다른 번호 두 개를 넣어 주세요.", ephemeral=True)
         return
     await interaction.response.defer()
     a, b = await asyncio.gather(get_art(first), get_art(second))
@@ -321,14 +337,15 @@ async def art_compare(interaction: discord.Interaction,
         return
     embed = discord.Embed(title="어느 작품이 더 오래됐을까?", color=0xD9487A)
     for art in (a, b):
+        artist = art["artistDisplayName"] or "작가 미상"
         embed.add_field(name=(art["title"] or "제목 없음")[:256],
-                        value=f"{art['artistDisplayName'] or '작가 미상'}\n{year_text(art['objectBeginDate'])}")
+                        value=f"{artist}\n{year_text(art['objectBeginDate'])}")
     gap = abs(a["objectBeginDate"] - b["objectBeginDate"])
     if gap == 0:
         embed.description = "두 작품은 **같은 해**에 시작됐어요."
     else:
         older = a if a["objectBeginDate"] < b["objectBeginDate"] else b
-        embed.description = f"**{older['title']}** 이(가) {gap}년 더 오래됐어요."
+        embed.description = f"{older['title']} 이(가) **{gap}년** 더 오래됐어요."
     embed.set_footer(text="출처: The Metropolitan Museum of Art (CC0)")
     await interaction.followup.send(embed=embed)
 
@@ -343,14 +360,17 @@ class MealDayView(discord.ui.View):
         discord.SelectOption(label="내일", value="1"),
         discord.SelectOption(label="모레", value="2"),
     ])
-    async def pick_day(self, interaction: discord.Interaction, select: discord.ui.Select):
+    async def pick_day(self, interaction: discord.Interaction,
+                       select: discord.ui.Select):
         await interaction.response.defer(ephemeral=True, thinking=True)
-        day = datetime.datetime.now(KST).date() + datetime.timedelta(days=int(select.values[0]))
+        days = int(select.values[0])
+        day = datetime.datetime.now(KST).date() + datetime.timedelta(days=days)
         rows = await get_meal(day)
         if not rows:
             await interaction.followup.send("그날은 급식 정보가 없어요.", ephemeral=True)
             return
-        await interaction.followup.send(embed=make_meal_embed(day, rows), ephemeral=True)
+        await interaction.followup.send(
+            embed=make_meal_embed(day, rows), ephemeral=True)
 
 
 @bot.tree.command(name="급식보기", description="날짜를 골라 급식을 봐요")
@@ -362,7 +382,8 @@ class SchoolSelect(discord.ui.Select):
     def __init__(self, schools: list):
         self.schools = {s["SD_SCHUL_CODE"]: s for s in schools}
         options = [discord.SelectOption(label=s["SCHUL_NM"], value=s["SD_SCHUL_CODE"],
-                                        description=(s["ORG_RDNMA"] or "")[:100]) for s in schools]
+                                        description=(s["ORG_RDNMA"] or "")[:100])
+                   for s in schools]
         super().__init__(placeholder="학교를 고르세요", options=options)
 
     async def callback(self, interaction: discord.Interaction):
@@ -386,7 +407,8 @@ class SchoolView(discord.ui.View):
 @app_commands.rename(name="이름")
 async def find_school(interaction: discord.Interaction, name: str):
     await interaction.response.defer(ephemeral=True)
-    data = await fetch_json("https://open.neis.go.kr/hub/schoolInfo", {"Type": "json", "SCHUL_NM": name})
+    data = await fetch_json("https://open.neis.go.kr/hub/schoolInfo",
+                            {"Type": "json", "SCHUL_NM": name})
     if data is None:
         await interaction.followup.send("지금은 학교 정보를 가져올 수 없어요.", ephemeral=True)
         return
@@ -394,7 +416,8 @@ async def find_school(interaction: discord.Interaction, name: str):
         await interaction.followup.send("찾는 학교가 없어요.", ephemeral=True)
         return
     schools = data["schoolInfo"][1]["row"]
-    await interaction.followup.send(f"{len(schools)}개를 찾았어요.", view=SchoolView(schools), ephemeral=True)
+    await interaction.followup.send(
+        f"{len(schools)}개를 찾았어요.", view=SchoolView(schools), ephemeral=True)
 
 
 # ---------- 6장 ----------
@@ -405,7 +428,8 @@ def load_homework() -> list:
 
 
 def save_homework():
-    HOMEWORK_FILE.write_text(json.dumps(homework, ensure_ascii=False, indent=2), encoding="utf-8")
+    text = json.dumps(homework, ensure_ascii=False, indent=2)
+    HOMEWORK_FILE.write_text(text, encoding="utf-8")
 
 
 homework = load_homework()
@@ -414,7 +438,8 @@ homework = load_homework()
 @bot.tree.command(name="숙제등록", description="숙제를 등록해요")
 @app_commands.describe(subject="과목", content="숙제 내용", due="마감일 (예: 10월 30일)")
 @app_commands.rename(subject="과목", content="내용", due="마감")
-async def homework_add(interaction: discord.Interaction, subject: str, content: str, due: str):
+async def homework_add(interaction: discord.Interaction,
+                       subject: str, content: str, due: str):
     homework.append({"subject": subject, "content": content, "due": due,
                      "by": interaction.user.display_name, "done": False})
     save_homework()
@@ -439,13 +464,15 @@ async def homework_list(interaction: discord.Interaction):
 @app_commands.rename(number="번호")
 async def homework_done(interaction: discord.Interaction, number: int):
     if not 1 <= number <= len(homework) or homework[number - 1]["done"]:
-        await interaction.response.send_message("없는 번호이거나 이미 완료한 숙제예요.", ephemeral=True)
+        await interaction.response.send_message(
+            "없는 번호이거나 이미 완료한 숙제예요.", ephemeral=True)
         return
     item = homework[number - 1]
     item["done"] = True
     save_homework()
     left = sum(1 for h in homework if not h["done"])
-    await interaction.response.send_message(f"[{item['subject']}] 숙제를 완료했어요! 남은 숙제 {left}개")
+    await interaction.response.send_message(
+        f"[{item['subject']}] 숙제를 완료했어요! 남은 숙제 {left}개")
 
 
 # ---------- 7장 ----------
@@ -454,13 +481,15 @@ async def attend(interaction: discord.Interaction):
     today = datetime.datetime.now(KST).date().isoformat()
     user = interaction.user
     async with bot.db.execute(
-            "SELECT points, last_date FROM attendance WHERE user_id = ?", (user.id,)) as cursor:
+            "SELECT points, last_date FROM attendance WHERE user_id = ?",
+            (user.id,)) as cursor:
         row = await cursor.fetchone()
 
     if row is None:
         points = 1
         await bot.db.execute(
-            "INSERT INTO attendance (user_id, name, points, last_date) VALUES (?, ?, ?, ?)",
+            "INSERT INTO attendance (user_id, name, points, last_date)"
+            " VALUES (?, ?, ?, ?)",
             (user.id, user.display_name, points, today))
     elif row[1] == today:
         await interaction.response.send_message("오늘은 이미 출석했어요!", ephemeral=True)
@@ -468,22 +497,26 @@ async def attend(interaction: discord.Interaction):
     else:
         points = row[0] + 1
         await bot.db.execute(
-            "UPDATE attendance SET points = ?, name = ?, last_date = ? WHERE user_id = ?",
+            "UPDATE attendance SET points = ?, name = ?, last_date = ?"
+            " WHERE user_id = ?",
             (points, user.display_name, today, user.id))
 
     await bot.db.commit()
-    await interaction.response.send_message(f"{user.mention} 출석 완료! 지금까지 {points}포인트")
+    await interaction.response.send_message(
+        f"{user.mention} 출석 완료! 지금까지 {points}포인트")
 
 
 @bot.tree.command(name="랭킹", description="출석 포인트 순위를 보여 줘요")
 async def ranking(interaction: discord.Interaction):
     async with bot.db.execute(
-            "SELECT name, points FROM attendance ORDER BY points DESC LIMIT 5") as cursor:
+            "SELECT name, points FROM attendance"
+            " ORDER BY points DESC LIMIT 5") as cursor:
         rows = await cursor.fetchall()
     if not rows:
         await interaction.response.send_message("아직 출석한 사람이 없어요.")
         return
-    lines = [f"{rank}위 {name} — {points}포인트" for rank, (name, points) in enumerate(rows, start=1)]
+    lines = [f"{rank}위 {name} — {points}포인트"
+             for rank, (name, points) in enumerate(rows, start=1)]
     embed = discord.Embed(title="출석 랭킹", description="\n".join(lines), color=0x3FA34D)
     await interaction.response.send_message(embed=embed)
 
@@ -496,9 +529,11 @@ async def my_points(interaction: discord.Interaction):
     if row is None:
         await interaction.response.send_message("아직 출석 기록이 없어요.", ephemeral=True)
         return
-    async with bot.db.execute("SELECT COUNT(*) FROM attendance WHERE points > ?", (row[0],)) as cursor:
+    async with bot.db.execute("SELECT COUNT(*) FROM attendance WHERE points > ?",
+                              (row[0],)) as cursor:
         higher = (await cursor.fetchone())[0]
-    await interaction.response.send_message(f"{row[0]}포인트, {higher + 1}위예요.", ephemeral=True)
+    await interaction.response.send_message(
+        f"{row[0]}포인트, {higher + 1}위예요.", ephemeral=True)
 
 
 # ---------- 8장 ----------
@@ -512,7 +547,8 @@ async def morning_meal():
         return
     channel = bot.get_channel(MEAL_CHANNEL_ID)
     if channel is not None:
-        await channel.send("좋은 아침이에요! 오늘 급식이에요.", embed=make_meal_embed(today, rows))
+        await channel.send("좋은 아침이에요! 오늘 급식이에요.",
+                           embed=make_meal_embed(today, rows))
 
 
 @morning_meal.before_loop
@@ -541,3 +577,6 @@ async def meeting_reminder():
 @meeting_reminder.before_loop
 async def before_meeting_reminder():
     await bot.wait_until_ready()
+
+
+bot.run(TOKEN)

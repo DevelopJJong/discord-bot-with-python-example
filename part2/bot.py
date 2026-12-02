@@ -122,7 +122,9 @@ async def rps(interaction: discord.Interaction, choice: app_commands.Choice[str]
 async def pick(interaction: discord.Interaction, options: str):
     items = [x.strip() for x in options.split(",") if x.strip()]
     if len(items) < 2:
-        await interaction.response.send_message("후보를 2개 이상 쉼표로 적어 주세요.", ephemeral=True)
+        await interaction.response.send_message(
+            "후보를 2개 이상 쉼표로 적어 주세요.", ephemeral=True
+        )
         return
     await interaction.response.send_message(f"뽑힌 것은... **{random.choice(items)}**!")
 
@@ -131,7 +133,8 @@ async def pick(interaction: discord.Interaction, options: str):
 @bot.tree.command(name="프로필", description="멤버 정보를 보여 줘요")
 @app_commands.describe(member="정보를 볼 멤버 (비우면 나)")
 @app_commands.rename(member="멤버")
-async def profile(interaction: discord.Interaction, member: discord.Member | None = None):
+async def profile(interaction: discord.Interaction,
+                  member: discord.Member | None = None):
     member = member or interaction.user
 
     embed = discord.Embed(
@@ -140,8 +143,10 @@ async def profile(interaction: discord.Interaction, member: discord.Member | Non
         color=discord.Color.blurple(),
     )
     embed.set_thumbnail(url=member.display_avatar.url)
-    embed.add_field(name="계정 만든 날", value=discord.utils.format_dt(member.created_at, "D"))
-    embed.add_field(name="서버에 온 날", value=discord.utils.format_dt(member.joined_at, "R"))
+    embed.add_field(name="계정 만든 날",
+                    value=discord.utils.format_dt(member.created_at, "D"))
+    embed.add_field(name="서버에 온 날",
+                    value=discord.utils.format_dt(member.joined_at, "R"))
     embed.add_field(name="역할 수", value=f"{len(member.roles) - 1}개", inline=False)
     embed.set_footer(text="마이봇 · /프로필")
 
@@ -150,7 +155,11 @@ async def profile(interaction: discord.Interaction, member: discord.Member | Non
 
 @bot.tree.command(name="동아리소개", description="우리 동아리를 소개해요")
 async def club(interaction: discord.Interaction):
-    embed = discord.Embed(title="코딩 동아리", description="봇과 게임을 만드는 모임", color=0x5B6CF0)
+    embed = discord.Embed(
+        title="코딩 동아리",
+        description="봇과 게임을 만드는 모임",
+        color=0x5B6CF0,
+    )
     embed.add_field(name="모이는 시간", value="토요일 오후 2시")
     embed.add_field(name="하는 활동", value="디스코드봇 만들기")
     embed.add_field(name="다음 모임 준비물", value="노트북, 충전기", inline=False)
@@ -224,21 +233,28 @@ class VoteView(discord.ui.View):
         await interaction.response.edit_message(content=self.text(), view=self)
 
     @discord.ui.button(label="찬성", style=discord.ButtonStyle.success)
-    async def yes_button(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def yes_button(self, interaction: discord.Interaction,
+                         button: discord.ui.Button):
         await self.count(interaction, "찬성")
 
     @discord.ui.button(label="반대", style=discord.ButtonStyle.danger)
-    async def no_button(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def no_button(self, interaction: discord.Interaction,
+                        button: discord.ui.Button):
         await self.count(interaction, "반대")
 
     @discord.ui.button(label="마감", style=discord.ButtonStyle.secondary)
-    async def close_button(self, interaction: discord.Interaction, button: discord.ui.Button):
+    async def close_button(self, interaction: discord.Interaction,
+                           button: discord.ui.Button):
         if interaction.user.id != self.owner_id:
-            await interaction.response.send_message("투표를 연 사람만 마감할 수 있어요.", ephemeral=True)
+            await interaction.response.send_message(
+                "투표를 연 사람만 마감할 수 있어요.", ephemeral=True
+            )
             return
         for item in self.children:
             item.disabled = True
-        await interaction.response.edit_message(content=self.text() + "\n(투표 마감)", view=self)
+        await interaction.response.edit_message(
+            content=self.text() + "\n(투표 마감)", view=self
+        )
         self.stop()
 
 
@@ -256,9 +272,13 @@ class QuizView(discord.ui.View):
 
     async def answer(self, interaction: discord.Interaction, correct: bool):
         if correct:
-            await interaction.response.send_message("정답이에요! 빠짐없이, 순서대로 = TCP", ephemeral=True)
+            await interaction.response.send_message(
+                "정답이에요! 빠짐없이, 순서대로 = TCP", ephemeral=True
+            )
         else:
-            await interaction.response.send_message("아쉬워요, 다시 생각해 봐요", ephemeral=True)
+            await interaction.response.send_message(
+                "아쉬워요, 다시 생각해 봐요", ephemeral=True
+            )
 
     @discord.ui.button(label="UDP", style=discord.ButtonStyle.primary)
     async def b1(self, interaction: discord.Interaction, button: discord.ui.Button):
@@ -279,7 +299,9 @@ class QuizView(discord.ui.View):
 
 @bot.tree.command(name="퀴즈", description="CS 퀴즈를 내요")
 async def quiz(interaction: discord.Interaction):
-    await interaction.response.send_message("패킷을 빠짐없이, 순서대로 전달하는 프로토콜은?", view=QuizView())
+    await interaction.response.send_message(
+        "패킷을 빠짐없이, 순서대로 전달하는 프로토콜은?", view=QuizView()
+    )
 
 
 # 8장 Components V2 — 따라 만들기: /카드
@@ -320,7 +342,8 @@ async def card(interaction: discord.Interaction, member: discord.Member | None =
     await interaction.response.send_message(view=ProfileCard(member))
 
 
-# 8장 사진 넣기: MediaGallery (사용 예: view, file = photo_view("photo.png") 후 send_message(view=view, files=[file]))
+# 8장 사진 넣기: MediaGallery
+# 사용 예: view, file = photo_view("photo.png") 후 send_message(view=view, files=[file])
 def photo_view(path: str):
     file = discord.File(path, filename="photo.png")
     view = discord.ui.LayoutView()
@@ -411,22 +434,29 @@ async def feedback(interaction: discord.Interaction):
 @app_commands.rename(amount="개수")
 @app_commands.default_permissions(manage_messages=True)
 @app_commands.checks.has_permissions(manage_messages=True)
-async def clear(interaction: discord.Interaction, amount: app_commands.Range[int, 1, 50]):
+async def clear(interaction: discord.Interaction,
+                amount: app_commands.Range[int, 1, 50]):
     await interaction.response.defer(ephemeral=True)
     deleted = await interaction.channel.purge(limit=amount)
     await interaction.followup.send(f"메시지 {len(deleted)}개를 지웠어요.", ephemeral=True)
 
 
 @clear.error
-async def clear_error(interaction: discord.Interaction, error: app_commands.AppCommandError):
+async def clear_error(interaction: discord.Interaction,
+                      error: app_commands.AppCommandError):
     if isinstance(error, app_commands.MissingPermissions):
-        await interaction.response.send_message("메시지 관리 권한이 있는 사람만 쓸 수 있어요.", ephemeral=True)
+        await interaction.response.send_message(
+            "메시지 관리 권한이 있는 사람만 쓸 수 있어요.", ephemeral=True
+        )
+    else:
+        print(f"/청소 오류: {error}")
 
 
 @bot.tree.command(name="타이머", description="정해진 시간 뒤에 알려 줘요")
 @app_commands.describe(seconds="몇 초 뒤에 알려 줄까요? (1~600)")
 @app_commands.rename(seconds="초")
-async def timer(interaction: discord.Interaction, seconds: app_commands.Range[int, 1, 600]):
+async def timer(interaction: discord.Interaction,
+                seconds: app_commands.Range[int, 1, 600]):
     await interaction.response.send_message(f"{seconds}초 타이머를 시작했어요!")
     await asyncio.sleep(seconds)
     await interaction.followup.send(f"{interaction.user.mention} 시간이 끝났어요!")
@@ -441,3 +471,6 @@ async def remind(interaction: discord.Interaction,
     await asyncio.sleep(minutes * 60)
     embed = discord.Embed(title="알림", description=memo, color=discord.Color.orange())
     await interaction.followup.send(content=interaction.user.mention, embed=embed)
+
+
+bot.run(TOKEN)

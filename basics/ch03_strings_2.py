@@ -1,4 +1,4 @@
-# 기초 다지기 2장 예제
+# PART 0 3장 예제
 text = "  사과, 바나나, 포도  "
 clean = text.strip()                 # 앞뒤 빈칸 지우기
 fruits = clean.split(", ")           # 쉼표로 나눠 리스트로

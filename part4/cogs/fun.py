@@ -17,7 +17,8 @@ class Fun(commands.Cog):
         await interaction.response.defer()
         art = await self.bot.fetch_json(f"{MET}/v1/objects/{number}")
         if art is None:
-            await interaction.followup.send("그 번호의 작품이 없거나, 지금은 정보를 가져올 수 없어요.")
+            await interaction.followup.send(
+                "그 번호의 작품이 없거나, 지금은 정보를 가져올 수 없어요.")
             return
         embed = discord.Embed(title=(art["title"] or "제목 없음")[:256],
                               description=art["artistDisplayName"] or "작가 미상")

@@ -1,4 +1,4 @@
-# 기초 다지기 6장 예제
+# PART 0 7장 예제
 import random
 import datetime
 from pathlib import Path

@@ -1,4 +1,4 @@
-# 기초 다지기 3장 예제
+# PART 0 4장 예제
 data = {
     "current": {"temperature_2m": 17.7, "weather_code": 3},
     "daily": {"temperature_2m_max": [18.0, 20.1]},

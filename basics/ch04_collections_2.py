@@ -1,4 +1,4 @@
-# 기초 다지기 3장 예제
+# PART 0 4장 예제
 user = {"name": "시온", "points": 12}
 print(user["name"])
 user["points"] = user["points"] + 1      # 값 바꾸기

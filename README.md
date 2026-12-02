@@ -11,7 +11,7 @@ DevelopJJong이 쓰고 조경민이 검수한 책 《나만의 디스코드 봇 
 | part2/ | 2부 discord.py로 기능 만들기 — 완성 bot.py (본문 + 미션 해답, 8장 Components V2 포함) |
 | part3/ | 3부 외부 API와 데이터 저장 — 1~8장 완성 bot.py (본문 + 미션 해답) |
 | part3_cog/ | 3부 9장 — Cog로 나눈 구조 (bot.py + cogs/fun.py, 미션 8 해답 cogs/info.py) |
-| part4/ | 4부 24시간 봇 운영하기 — 운영용 bot.py, cogs/ops.py, systemd 서비스 파일, update.sh |
+| part4/ | 4부 24시간 봇 운영하기 — 운영용 bot.py, cogs/ops.py(4부 미션 해답), systemd 서비스 파일, update.sh. cogs에는 3부 9장 예제인 fun.py·info.py만 함께 들어 있고, /날씨·/급식·/출석 Cog는 책 3부 미션 8에서 내가 나눈 파일을 cogs 폴더에 넣고 bot.py의 EXTENSIONS에 더해 씁니다 |
 
 ## 실행 방법
 
