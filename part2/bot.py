@@ -161,7 +161,7 @@ async def club(interaction: discord.Interaction):
         color=0x5B6CF0,
     )
     embed.add_field(name="모이는 시간", value="토요일 오후 2시")
-    embed.add_field(name="하는 활동", value="디스코드봇 만들기")
+    embed.add_field(name="하는 활동", value="디스코드 봇 만들기")
     embed.add_field(name="다음 모임 준비물", value="노트북, 충전기", inline=False)
     embed.set_footer(text=f"요청: {interaction.user.display_name}")
     await interaction.response.send_message(embed=embed)
