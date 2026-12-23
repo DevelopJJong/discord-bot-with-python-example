@@ -92,7 +92,8 @@ class Ops(commands.Cog):
         await interaction.response.send_message(embed=embed)
         log.info("/상태 사용: user_id=%s", interaction.user.id)
 
-    @app_commands.command(name="내정보삭제", description="봇에 저장된 내 출석 기록을 지워요")
+    @app_commands.command(name="내정보삭제",
+                          description="봇에 저장된 내 출석 기록을 지워요")
     async def delete_my_data(self, interaction: discord.Interaction):
         await interaction.response.send_message(
             "정말 내 출석 기록(포인트 포함)을 지울까요? 지우면 되돌릴 수 없어요.",

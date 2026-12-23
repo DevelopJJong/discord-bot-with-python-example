@@ -31,8 +31,9 @@ class MyBot(commands.Bot):
         await self.tree.sync(guild=guild)
 
     async def close(self):
-        await self.session.close()
-        await self.db.close()
+        if hasattr(self, "session"):
+            await self.session.close()
+            await self.db.close()
         await super().close()
 
     async def fetch_json(self, url: str, params: dict | None = None):

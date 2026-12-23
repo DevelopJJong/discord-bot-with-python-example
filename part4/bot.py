@@ -33,7 +33,7 @@ class MyBot(commands.Bot):
         for name in EXTENSIONS:
             await self.load_extension(name)
         guild = discord.Object(id=GUILD_ID)
-        if os.getenv("SYNC_GLOBAL") == "1":        # 운영 서버의 .env 에만 있는 값
+        if os.getenv("SYNC_GLOBAL") == "1":        # 운영 서버의 .env에만 있는 값
             self.tree.clear_commands(guild=guild)   # 예전에 올린 길드 명령어 지우기
             await self.tree.sync(guild=guild)
             await self.tree.sync()                  # 모든 서버에 전역 명령어로 등록
@@ -43,12 +43,14 @@ class MyBot(commands.Bot):
         log.info("확장 %d개를 불러왔어요", len(EXTENSIONS))
 
     async def on_ready(self):
-        log.info("%s(으)로 로그인했어요. 들어가 있는 서버: %d곳", self.user, len(self.guilds))
+        log.info("%s(으)로 로그인했어요. 들어가 있는 서버: %d곳",
+                 self.user, len(self.guilds))
 
     async def close(self):
         log.info("봇을 끕니다")
-        await self.session.close()
-        await self.db.close()
+        if hasattr(self, "session"):
+            await self.session.close()
+            await self.db.close()
         await super().close()
 
     async def fetch_json(self, url: str, params: dict | None = None):
@@ -70,7 +72,7 @@ bot = MyBot(command_prefix="!", intents=discord.Intents.default())
 async def on_app_command_error(interaction: discord.Interaction,
                                error: app_commands.AppCommandError):
     if interaction.command and interaction.command.on_error:
-        return      # 명령어에 따로 붙인 @....error 가 이미 처리했다
+        return      # 명령어에 따로 붙인 @....error가 이미 처리했다
 
     if isinstance(error, app_commands.MissingPermissions):
         message = "이 명령어를 쓸 권한이 없어요."

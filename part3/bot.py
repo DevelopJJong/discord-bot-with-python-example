@@ -44,8 +44,9 @@ class MyBot(commands.Bot):
         meeting_reminder.start()
 
     async def close(self):
-        await self.session.close()
-        await self.db.close()
+        if hasattr(self, "session"):
+            await self.session.close()
+            await self.db.close()
         await super().close()
 
 
@@ -320,7 +321,8 @@ def year_text(year: int) -> str:
     return f"기원전 {-year}년" if year < 0 else f"{year}년"
 
 
-@bot.tree.command(name="작품비교", description="두 작품 중 어느 것이 더 오래됐는지 비교해요")
+@bot.tree.command(name="작품비교",
+                  description="두 작품 중 어느 것이 더 오래됐는지 비교해요")
 @app_commands.rename(first="번호1", second="번호2")
 async def art_compare(interaction: discord.Interaction,
                       first: app_commands.Range[int, 1, 99_999_999],
@@ -410,7 +412,8 @@ async def find_school(interaction: discord.Interaction, name: str):
     data = await fetch_json("https://open.neis.go.kr/hub/schoolInfo",
                             {"Type": "json", "SCHUL_NM": name})
     if data is None:
-        await interaction.followup.send("지금은 학교 정보를 가져올 수 없어요.", ephemeral=True)
+        await interaction.followup.send(
+            "지금은 학교 정보를 가져올 수 없어요.", ephemeral=True)
         return
     if "schoolInfo" not in data:
         await interaction.followup.send("찾는 학교가 없어요.", ephemeral=True)

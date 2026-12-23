@@ -21,7 +21,8 @@ class Info(commands.Cog):
     @app_commands.rename(name="이름")
     async def reload(self, interaction: discord.Interaction, name: str):
         if not await self.bot.is_owner(interaction.user):
-            await interaction.response.send_message("봇 주인만 쓸 수 있어요.", ephemeral=True)
+            await interaction.response.send_message(
+                "봇 주인만 쓸 수 있어요.", ephemeral=True)
             return
         await self.bot.reload_extension(f"cogs.{name}")
         await interaction.response.send_message(

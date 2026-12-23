@@ -22,7 +22,7 @@
    pip install -r requirements.txt
    ```
 
-3. 실행할 폴더(예: part2)에 `.env.example`을 복사해 `.env`를 만들고, 내 봇의 토큰과 서버 ID를 적습니다.
+3. 실행할 폴더(예: part2)에 `.env.example`을 복사해 `.env`를 만들고, 내 봇의 토큰과 서버 ID를 적습니다. part3은 급식 알림을 보낼 채널 ID(MEAL_CHANNEL_ID)도 꼭 적습니다.
 4. 그 폴더의 `bot.py`를 실행합니다 (PyCharm: 우클릭 → Run 'bot').
 
 > **토큰은 절대 커밋하지 마세요.** `.env`는 `.gitignore`에 들어 있어 GitHub에 올라가지 않습니다.

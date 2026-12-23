@@ -172,7 +172,8 @@ async def server_info(interaction: discord.Interaction):
     guild = interaction.guild
     embed = discord.Embed(title=guild.name, color=discord.Color.green())
     embed.add_field(name="멤버 수", value=f"{guild.member_count}명")
-    embed.add_field(name="만들어진 날", value=discord.utils.format_dt(guild.created_at, "D"))
+    embed.add_field(name="만들어진 날",
+                    value=discord.utils.format_dt(guild.created_at, "D"))
     if guild.icon is not None:
         embed.set_thumbnail(url=guild.icon.url)
     await interaction.response.send_message(embed=embed)
@@ -467,7 +468,8 @@ async def timer(interaction: discord.Interaction,
 @app_commands.rename(minutes="분", memo="메모")
 async def remind(interaction: discord.Interaction,
                  minutes: app_commands.Range[int, 1, 10], memo: str):
-    await interaction.response.send_message(f"{minutes}분 뒤에 알려 줄게요!", ephemeral=True)
+    await interaction.response.send_message(
+        f"{minutes}분 뒤에 알려 줄게요!", ephemeral=True)
     await asyncio.sleep(minutes * 60)
     embed = discord.Embed(title="알림", description=memo, color=discord.Color.orange())
     await interaction.followup.send(content=interaction.user.mention, embed=embed)
